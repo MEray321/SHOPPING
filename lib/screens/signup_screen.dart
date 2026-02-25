@@ -65,7 +65,7 @@ class _SignupScreenState extends State<SignupScreen> {
             
 TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'invalid email';
+                    if (value == null || value.isEmpty) return 'invalid name';
                     return null;
                   },                  controller: name,
                   textCapitalization: TextCapitalization.words,
@@ -79,6 +79,9 @@ TextFormField(
 TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) return 'invalid email';
+                    if(!value.contains("@")){
+                      return "invalid email";
+                    }
                     return null;
                   },                  controller: email,
                   keyboardType: TextInputType.emailAddress,
@@ -91,7 +94,11 @@ TextFormField(
             
 TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) return 'invalid email';
+                    if (value == null || value.isEmpty) 
+                    return 'invalid password';
+                         if(value.length < 6){
+                          return "must be 6 or more";
+                         }
                     return null;
                   },                  controller: pass,
                   obscureText: obscure,
